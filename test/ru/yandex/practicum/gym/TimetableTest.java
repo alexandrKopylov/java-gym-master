@@ -19,7 +19,16 @@ public class TimetableTest {
         timetable.addNewTrainingSession(singleTrainingSession);
 
         //Проверить, что за понедельник вернулось одно занятие
+         TreeMap<TimeOfDay, List<TrainingSession>> trainingsForDay = timetable.getTrainingSessionsForDay(DayOfWeek.MONDAY);
+        Assertions.assertEquals(1,trainingsForDay.keySet().size());
+
+        List<TrainingSession> trainingsForTime = trainingsForDay.get(new TimeOfDay(13, 0));
+        Assertions.assertEquals(1,trainingsForTime.size());
+
         //Проверить, что за вторник не вернулось занятий
+        TreeMap<TimeOfDay, List<TrainingSession>> trainingsForDayTuesday = timetable.getTrainingSessionsForDay(DayOfWeek.TUESDAY);
+        Assertions.assertEquals(0,trainingsForDayTuesday.keySet().size());
+
     }
 
     @Test
