@@ -29,10 +29,11 @@ public class Timetable {
     }
 
     public List<TrainingSession> getTrainingSessionsForDayAndTime(DayOfWeek dayOfWeek, TimeOfDay timeOfDay) {
-        TreeMap<TimeOfDay, List<TrainingSession>> trainingForDay = timetable.getOrDefault(dayOfWeek, new TreeMap<>());
-        if (trainingForDay.isEmpty()) {
-            return new ArrayList<>();
-        }
-        return trainingForDay.getOrDefault(timeOfDay, new ArrayList<>());
+        TreeMap<TimeOfDay, List<TrainingSession>> trainingForDay = timetable.get(dayOfWeek);
+       if (Objects.isNull(trainingForDay)){
+           return new ArrayList<>();
+       }
+         List<TrainingSession> timeTrainingSessions = trainingForDay.get(timeOfDay);
+        return  Objects.isNull(timeTrainingSessions) ? new ArrayList<>() : timeTrainingSessions;
     }
 }
