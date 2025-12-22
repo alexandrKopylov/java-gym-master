@@ -28,6 +28,21 @@ public class TimetableTest {
         //Проверить, что за вторник не вернулось занятий
         TreeMap<TimeOfDay, List<TrainingSession>> trainingsForDayTuesday = timetable.getTrainingSessionsForDay(DayOfWeek.TUESDAY);
         Assertions.assertEquals(0, trainingsForDayTuesday.keySet().size());
+
+        Group groupYoga = new Group("Йога", Age.ADULT, 60);
+        Coach coachYoga = new Coach("Cтепанова", "Алёна", "Федоровна");
+        TrainingSession TrainingSessionYoga = new TrainingSession(groupYoga, coachYoga,
+                DayOfWeek.FRIDAY, new TimeOfDay(19, 0));
+        timetable.addNewTrainingSession(TrainingSessionYoga);
+        Group groupFitness = new Group("Фитнес", Age.ADULT, 60);
+        Coach coachFitness = new Coach("Иванов", "Александр", "Олегович");
+        TrainingSession TrainingSessionFitness = new TrainingSession(groupFitness, coachFitness,
+                DayOfWeek.FRIDAY, new TimeOfDay(10, 0));
+        timetable.addNewTrainingSession(TrainingSessionFitness);
+
+        //Проверить, что в пятницу  занимаются 2 группы
+        TreeMap<TimeOfDay, List<TrainingSession>> trainingSessionsFriday = timetable.getTrainingSessionsForDay(DayOfWeek.FRIDAY);
+        Assertions.assertEquals(2, trainingSessionsFriday.size());
     }
 
     @Test
@@ -70,6 +85,7 @@ public class TimetableTest {
     @Test
     void testGetTrainingSessionsForDayAndTime() {
         Timetable timetable = new Timetable();
+
         Group group = new Group("Акробатика для детей", Age.CHILD, 60);
         Coach coach = new Coach("Васильев", "Николай", "Сергеевич");
         TrainingSession singleTrainingSession = new TrainingSession(group, coach,
@@ -84,6 +100,21 @@ public class TimetableTest {
         //Проверить, что за понедельник в 14:00 не вернулось занятий
         List<TrainingSession> trainingSessionsMondayAndTime1400 = timetable.getTrainingSessionsForDayAndTime(DayOfWeek.MONDAY, new TimeOfDay(14, 0));
         Assertions.assertEquals(0, trainingSessionsMondayAndTime1400.size());
+
+        Group groupYoga = new Group("Йога", Age.ADULT, 60);
+        Coach coachYoga = new Coach("Cтепанова", "Алёна", "Федоровна");
+        TrainingSession TrainingSessionYoga = new TrainingSession(groupYoga, coachYoga,
+                DayOfWeek.FRIDAY, new TimeOfDay(19, 0));
+        timetable.addNewTrainingSession(TrainingSessionYoga);
+        Group groupFitness = new Group("Фитнес", Age.ADULT, 60);
+        Coach coachFitness = new Coach("Иванов", "Александр", "Олегович");
+        TrainingSession TrainingSessionFitness = new TrainingSession(groupFitness, coachFitness,
+                DayOfWeek.FRIDAY, new TimeOfDay(19, 0));
+        timetable.addNewTrainingSession(TrainingSessionFitness);
+        //Проверить, что в пятниу в 19:00  в одно время, занимаются 2 группы
+        List<TrainingSession> trainingSessionsFriday1900 = timetable.getTrainingSessionsForDayAndTime(DayOfWeek.FRIDAY, new TimeOfDay(19, 0));
+        Assertions.assertEquals(2, trainingSessionsFriday1900.size());
+
     }
 
     @Test
